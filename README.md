@@ -20,6 +20,20 @@ If you're a person, read the audit first. It's the "why".
 
 If you're an AI agent about to make the changes, skip straight to `voice-app-ui-changes.md`. It's UI and UX only: no backend changes, no changes to how calls work. Anything that needs a new function is marked `[NEW FN]` in section 10 so you can see it before you start.
 
+## The frontend
+
+The `frontend/` folder is the voice-agent dashboard the changes get applied to: React 18, TypeScript, Vite and Tailwind, with zustand for state and recharts for the charts. It's my working copy, so it already has the new icon set (`src/icons/`) and an `Overview` page started.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Then open the address Vite prints. `npm run build` type-checks and builds for production.
+
+Two things to know. The `.env` files and `node_modules` are not in the repo, so the app needs its own settings to talk to a backend. And the three `.glb` avatar models in `frontend/public/` are big (about 63 MB together), so the first clone takes a moment. The frontend started from an open-source LiveKit voice-agent project, so check its licence before using it commercially.
+
 ## The problems, short version
 
 I went in expecting a few rough edges and found the same handful of things everywhere:
